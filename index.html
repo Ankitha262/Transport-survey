@@ -2,41 +2,94 @@
 <html>
 
 <head>
-<title>Transport Survey</title>
+<title>Public Transport Survey</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#f2f2f2;
+margin:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:500px;
+margin:auto;
+box-shadow:0px 0px 10px grey;
+}
+
+h2{
+text-align:center;
+}
+
+button{
+background:#4CAF50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+</style>
+
 </head>
 
 <body>
+
+<div class="container">
 
 <h2>Public Transport Accessibility Survey</h2>
 
 <form>
 
-<p>1. What is your primary mode of transport?</p>
-<input type="radio" name="mode"> Bus<br>
-<input type="radio" name="mode"> Car<br>
-<input type="radio" name="mode"> Bike<br>
-<input type="radio" name="mode"> Walking<br><br>
+<p><b>1. What is your primary mode of transport?</b></p>
 
-<p>2. Distance to nearest bus stop?</p>
+<input type="radio" name="mode"> Bus <br>
+<input type="radio" name="mode"> Car <br>
+<input type="radio" name="mode"> Bike <br>
+<input type="radio" name="mode"> Walking <br>
+
+<br>
+
+<p><b>2. Distance to nearest bus stop</b></p>
+
 <select>
 <option>Less than 500 m</option>
-<option>500 m - 1 km</option>
+<option>500 m – 1 km</option>
 <option>More than 1 km</option>
-</select><br><br>
+</select>
 
-<p>3. Average waiting time for bus?</p>
-<input type="text"><br><br>
+<br><br>
 
-<p>4. Rate public transport accessibility</p>
-<input type="radio" name="rate">1
-<input type="radio" name="rate">2
-<input type="radio" name="rate">3
-<input type="radio" name="rate">4
-<input type="radio" name="rate">5<br><br>
+<p><b>3. Average waiting time for bus</b></p>
 
-<input type="submit" value="Submit">
+<input type="text" placeholder="Enter minutes">
+
+<br><br>
+
+<p><b>4. Rate public transport accessibility</b></p>
+
+<input type="radio">1
+<input type="radio">2
+<input type="radio">3
+<input type="radio">4
+<input type="radio">5
+
+<br><br>
+
+<button type="submit">Submit Survey</button>
 
 </form>
+
+</div>
 
 </body>
 </html>
