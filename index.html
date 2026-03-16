@@ -2,94 +2,144 @@
 <html>
 
 <head>
-<title>Public Transport Survey</title>
+<title>Transport Accessibility Survey</title>
 
 <style>
 
 body{
 font-family: Arial;
-background-color:#f2f2f2;
-margin:40px;
+background:#f2f2f2;
+padding:40px;
 }
 
 .container{
 background:white;
+width:700px;
+margin:auto;
 padding:30px;
 border-radius:10px;
-width:500px;
-margin:auto;
-box-shadow:0px 0px 10px grey;
+box-shadow:0px 0px 10px gray;
 }
 
-h2{
+h1{
 text-align:center;
 }
 
+.question{
+margin-top:20px;
+}
+
 button{
-background:#4CAF50;
-color:white;
+margin-top:25px;
 padding:10px 20px;
+background:#2c7be5;
+color:white;
 border:none;
 border-radius:5px;
 cursor:pointer;
 }
 
 button:hover{
-background:#45a049;
+background:#1a5bbf;
 }
 
 </style>
 
 </head>
 
+
 <body>
 
 <div class="container">
 
-<h2>Public Transport Accessibility Survey</h2>
+<h1>Urban Transport Accessibility Survey</h1>
 
-<form>
+<p>This survey studies how people access public transport and their travel behavior.</p>
 
+
+<div class="question">
 <p><b>1. What is your primary mode of transport?</b></p>
 
 <input type="radio" name="mode"> Bus <br>
 <input type="radio" name="mode"> Car <br>
-<input type="radio" name="mode"> Bike <br>
-<input type="radio" name="mode"> Walking <br>
+<input type="radio" name="mode"> Two-wheeler <br>
+<input type="radio" name="mode"> Bicycle <br>
+<input type="radio" name="mode"> Walking
+</div>
 
-<br>
 
-<p><b>2. Distance to nearest bus stop</b></p>
+<div class="question">
+<p><b>2. How far is the nearest bus stop from your residence?</b></p>
 
 <select>
+<option>Select distance</option>
 <option>Less than 500 m</option>
 <option>500 m – 1 km</option>
-<option>More than 1 km</option>
+<option>1 – 2 km</option>
+<option>More than 2 km</option>
 </select>
+</div>
 
-<br><br>
 
-<p><b>3. Average waiting time for bus</b></p>
+<div class="question">
+<p><b>3. Average waiting time for public transport?</b></p>
 
-<input type="text" placeholder="Enter minutes">
+<select>
+<option>Select time</option>
+<option>Less than 5 minutes</option>
+<option>5 – 10 minutes</option>
+<option>10 – 20 minutes</option>
+<option>More than 20 minutes</option>
+</select>
+</div>
 
-<br><br>
 
-<p><b>4. Rate public transport accessibility</b></p>
+<div class="question">
+<p><b>4. How frequently do you use public transport?</b></p>
 
-<input type="radio">1
-<input type="radio">2
-<input type="radio">3
-<input type="radio">4
-<input type="radio">5
+<input type="radio"> Daily <br>
+<input type="radio"> Weekly <br>
+<input type="radio"> Occasionally <br>
+<input type="radio"> Rarely
+</div>
 
-<br><br>
 
-<button type="submit">Submit Survey</button>
+<div class="question">
+<p><b>5. Rate the accessibility of public transport in your area</b></p>
 
-</form>
+<input type="radio"> 1 (Very Poor)
+<input type="radio"> 2
+<input type="radio"> 3
+<input type="radio"> 4
+<input type="radio"> 5 (Excellent)
+</div>
+
+
+<div class="question">
+<p><b>6. What is the main difficulty in using public transport?</b></p>
+
+<select>
+<option>Select reason</option>
+<option>Long waiting time</option>
+<option>Poor connectivity</option>
+<option>Overcrowding</option>
+<option>Lack of nearby stops</option>
+<option>Unreliable schedule</option>
+</select>
+</div>
+
+
+<div class="question">
+<p><b>7. What improvements would encourage you to use public transport more?</b></p>
+
+<input type="text" placeholder="Write your suggestion here" style="width:100%; padding:8px;">
+</div>
+
+
+<button>Submit Survey</button>
 
 </div>
 
 </body>
+
 </html>
