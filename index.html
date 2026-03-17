@@ -2,40 +2,60 @@
 <html>
 
 <head>
-<title>Transport Accessibility Survey</title>
+<title>Urban Transport Accessibility Survey</title>
 
 <style>
 
 body{
 font-family: Arial;
-background:#f2f2f2;
+background:#eef2f5;
 padding:40px;
 }
 
 .container{
 background:white;
-width:700px;
+width:750px;
 margin:auto;
-padding:30px;
+padding:35px;
 border-radius:10px;
-box-shadow:0px 0px 10px gray;
+box-shadow:0px 0px 12px grey;
 }
 
 h1{
 text-align:center;
 }
 
+.section{
+margin-top:30px;
+padding-top:10px;
+border-top:2px solid #ddd;
+}
+
 .question{
-margin-top:20px;
+margin-top:15px;
+}
+
+.progress{
+background:#ddd;
+border-radius:20px;
+height:20px;
+margin-bottom:20px;
+}
+
+.progress-bar{
+background:#2c7be5;
+width:100%;
+height:20px;
+border-radius:20px;
 }
 
 button{
 margin-top:25px;
-padding:10px 20px;
+padding:12px 25px;
 background:#2c7be5;
 color:white;
 border:none;
-border-radius:5px;
+border-radius:6px;
 cursor:pointer;
 }
 
@@ -44,6 +64,16 @@ background:#1a5bbf;
 }
 
 </style>
+
+<script>
+
+function submitSurvey(){
+
+alert("Thank you for completing the Transport Accessibility Survey!");
+
+}
+
+</script>
 
 </head>
 
@@ -54,22 +84,92 @@ background:#1a5bbf;
 
 <h1>Urban Transport Accessibility Survey</h1>
 
-<p>This survey studies how people access public transport and their travel behavior.</p>
+<p>This survey studies travel behavior and accessibility to public transport.</p>
+
+
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
+
+
+<!-- DEMOGRAPHICS -->
+
+<div class="section">
+
+<h3>Section 1: Demographics</h3>
+
+<div class="question">
+<p><b>1. Age group</b></p>
+
+<select>
+<option>Select</option>
+<option>18–25</option>
+<option>26–40</option>
+<option>41–60</option>
+<option>60+</option>
+</select>
+</div>
 
 
 <div class="question">
-<p><b>1. What is your primary mode of transport?</b></p>
+<p><b>2. Occupation</b></p>
+
+<select>
+<option>Select</option>
+<option>Student</option>
+<option>Working Professional</option>
+<option>Business</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+
+
+<!-- TRAVEL BEHAVIOUR -->
+
+<div class="section">
+
+<h3>Section 2: Travel Behaviour</h3>
+
+<div class="question">
+
+<p><b>3. Primary mode of travel</b></p>
 
 <input type="radio" name="mode"> Bus <br>
 <input type="radio" name="mode"> Car <br>
 <input type="radio" name="mode"> Two-wheeler <br>
 <input type="radio" name="mode"> Bicycle <br>
 <input type="radio" name="mode"> Walking
+
 </div>
 
 
 <div class="question">
-<p><b>2. How far is the nearest bus stop from your residence?</b></p>
+
+<p><b>4. Frequency of public transport use</b></p>
+
+<input type="radio"> Daily <br>
+<input type="radio"> Weekly <br>
+<input type="radio"> Occasionally <br>
+<input type="radio"> Rarely
+
+</div>
+
+</div>
+
+
+
+<!-- ACCESSIBILITY -->
+
+<div class="section">
+
+<h3>Section 3: Accessibility</h3>
+
+<div class="question">
+
+<p><b>5. Distance to nearest bus stop</b></p>
 
 <select>
 <option>Select distance</option>
@@ -78,11 +178,13 @@ background:#1a5bbf;
 <option>1 – 2 km</option>
 <option>More than 2 km</option>
 </select>
+
 </div>
 
 
 <div class="question">
-<p><b>3. Average waiting time for public transport?</b></p>
+
+<p><b>6. Average waiting time for bus</b></p>
 
 <select>
 <option>Select time</option>
@@ -91,52 +193,35 @@ background:#1a5bbf;
 <option>10 – 20 minutes</option>
 <option>More than 20 minutes</option>
 </select>
+
 </div>
 
 
 <div class="question">
-<p><b>4. How frequently do you use public transport?</b></p>
 
-<input type="radio"> Daily <br>
-<input type="radio"> Weekly <br>
-<input type="radio"> Occasionally <br>
-<input type="radio"> Rarely
+<p><b>7. Rate public transport accessibility</b></p>
+
+<input type="radio">1
+<input type="radio">2
+<input type="radio">3
+<input type="radio">4
+<input type="radio">5
+
 </div>
 
 
 <div class="question">
-<p><b>5. Rate the accessibility of public transport in your area</b></p>
 
-<input type="radio"> 1 (Very Poor)
-<input type="radio"> 2
-<input type="radio"> 3
-<input type="radio"> 4
-<input type="radio"> 5 (Excellent)
+<p><b>8. What improvements would encourage you to use public transport?</b></p>
+
+<input type="text" placeholder="Write your suggestion" style="width:100%; padding:8px;">
+
+</div>
+
 </div>
 
 
-<div class="question">
-<p><b>6. What is the main difficulty in using public transport?</b></p>
-
-<select>
-<option>Select reason</option>
-<option>Long waiting time</option>
-<option>Poor connectivity</option>
-<option>Overcrowding</option>
-<option>Lack of nearby stops</option>
-<option>Unreliable schedule</option>
-</select>
-</div>
-
-
-<div class="question">
-<p><b>7. What improvements would encourage you to use public transport more?</b></p>
-
-<input type="text" placeholder="Write your suggestion here" style="width:100%; padding:8px;">
-</div>
-
-
-<button>Submit Survey</button>
+<button onclick="submitSurvey()">Submit Survey</button>
 
 </div>
 
