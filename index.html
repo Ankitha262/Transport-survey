@@ -2,60 +2,59 @@
 <html>
 
 <head>
-<title>Urban Transport Accessibility Survey</title>
+<title>Transport Accessibility Survey</title>
 
 <style>
 
 body{
 font-family: Arial;
 background:#eef2f5;
-padding:40px;
+padding:30px;
 }
 
 .container{
 background:white;
-width:750px;
+width:650px;
 margin:auto;
-padding:35px;
+padding:30px;
 border-radius:10px;
-box-shadow:0px 0px 12px grey;
+box-shadow:0 0 12px grey;
 }
 
 h1{
 text-align:center;
 }
 
-.section{
-margin-top:30px;
-padding-top:10px;
-border-top:2px solid #ddd;
+.question{
+display:none;
+margin-top:20px;
 }
 
-.question{
-margin-top:15px;
+.active{
+display:block;
 }
 
 .progress{
 background:#ddd;
-border-radius:20px;
 height:20px;
+border-radius:20px;
 margin-bottom:20px;
 }
 
 .progress-bar{
-background:#2c7be5;
-width:100%;
 height:20px;
+background:#2c7be5;
 border-radius:20px;
+width:0%;
 }
 
 button{
-margin-top:25px;
-padding:12px 25px;
+margin-top:20px;
+padding:10px 20px;
 background:#2c7be5;
 color:white;
 border:none;
-border-radius:6px;
+border-radius:5px;
 cursor:pointer;
 }
 
@@ -67,161 +66,141 @@ background:#1a5bbf;
 
 <script>
 
-function submitSurvey(){
+let current = 0;
 
-alert("Thank you for completing the Transport Accessibility Survey!");
+function showQuestion(index){
+let q = document.getElementsByClassName("question");
+for(let i=0;i<q.length;i++){
+q[i].classList.remove("active");
+}
+q[index].classList.add("active");
 
+let progress = ((index)/(q.length-1))*100;
+document.getElementById("progressBar").style.width = progress + "%";
+}
+
+function nextQuestion(){
+
+let currentQ = document.getElementsByClassName("question")[current];
+
+// validation (must select something)
+let inputs = currentQ.querySelectorAll("input, select");
+let valid = false;
+
+inputs.forEach(el=>{
+if((el.type==="radio" && el.checked) || (el.tagName==="SELECT" && el.value!=="")){
+valid = true;
+}
+});
+
+if(!valid){
+alert("Please answer before proceeding.");
+return;
+}
+
+current++;
+
+let total = document.getElementsByClassName("question").length;
+
+if(current < total){
+showQuestion(current);
+}else{
+document.getElementById("form").style.display="none";
+document.getElementById("end").style.display="block";
+}
+
+}
+
+window.onload = function(){
+showQuestion(0);
 }
 
 </script>
 
 </head>
 
-
 <body>
 
 <div class="container">
 
-<h1>Urban Transport Accessibility Survey</h1>
-
-<p>This survey studies travel behavior and accessibility to public transport.</p>
-
+<h1>Transport Accessibility Survey</h1>
 
 <div class="progress">
-<div class="progress-bar"></div>
+<div id="progressBar" class="progress-bar"></div>
 </div>
 
+<div id="form">
 
-<!-- DEMOGRAPHICS -->
-
-<div class="section">
-
-<h3>Section 1: Demographics</h3>
-
+<!-- Q1 -->
 <div class="question">
-<p><b>1. Age group</b></p>
+<p><b>1. What is your primary mode of transport?</b></p>
+
+<input type="radio" name="mode" value="Bus"> Bus<br>
+<input type="radio" name="mode" value="Car"> Car<br>
+<input type="radio" name="mode" value="Bike"> Bike<br>
+<input type="radio" name="mode" value="Walking"> Walking<br>
+
+<button onclick="nextQuestion()">Next</button>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p><b>2. Distance to nearest bus stop</b></p>
 
 <select>
-<option>Select</option>
-<option>18–25</option>
-<option>26–40</option>
-<option>41–60</option>
-<option>60+</option>
-</select>
-</div>
-
-
-<div class="question">
-<p><b>2. Occupation</b></p>
-
-<select>
-<option>Select</option>
-<option>Student</option>
-<option>Working Professional</option>
-<option>Business</option>
-<option>Other</option>
-</select>
-</div>
-
-</div>
-
-
-
-<!-- TRAVEL BEHAVIOUR -->
-
-<div class="section">
-
-<h3>Section 2: Travel Behaviour</h3>
-
-<div class="question">
-
-<p><b>3. Primary mode of travel</b></p>
-
-<input type="radio" name="mode"> Bus <br>
-<input type="radio" name="mode"> Car <br>
-<input type="radio" name="mode"> Two-wheeler <br>
-<input type="radio" name="mode"> Bicycle <br>
-<input type="radio" name="mode"> Walking
-
-</div>
-
-
-<div class="question">
-
-<p><b>4. Frequency of public transport use</b></p>
-
-<input type="radio"> Daily <br>
-<input type="radio"> Weekly <br>
-<input type="radio"> Occasionally <br>
-<input type="radio"> Rarely
-
-</div>
-
-</div>
-
-
-
-<!-- ACCESSIBILITY -->
-
-<div class="section">
-
-<h3>Section 3: Accessibility</h3>
-
-<div class="question">
-
-<p><b>5. Distance to nearest bus stop</b></p>
-
-<select>
-<option>Select distance</option>
+<option value="">Select</option>
 <option>Less than 500 m</option>
 <option>500 m – 1 km</option>
-<option>1 – 2 km</option>
-<option>More than 2 km</option>
+<option>More than 1 km</option>
 </select>
 
+<button onclick="nextQuestion()">Next</button>
 </div>
 
-
+<!-- Q3 -->
 <div class="question">
-
-<p><b>6. Average waiting time for bus</b></p>
+<p><b>3. Waiting time for transport</b></p>
 
 <select>
-<option>Select time</option>
-<option>Less than 5 minutes</option>
-<option>5 – 10 minutes</option>
-<option>10 – 20 minutes</option>
-<option>More than 20 minutes</option>
+<option value="">Select</option>
+<option>Less than 5 min</option>
+<option>5–10 min</option>
+<option>More than 10 min</option>
 </select>
 
+<button onclick="nextQuestion()">Next</button>
 </div>
 
-
+<!-- Q4 -->
 <div class="question">
+<p><b>4. Frequency of public transport use</b></p>
 
-<p><b>7. Rate public transport accessibility</b></p>
+<input type="radio" name="freq"> Daily<br>
+<input type="radio" name="freq"> Weekly<br>
+<input type="radio" name="freq"> Occasionally<br>
 
-<input type="radio">1
-<input type="radio">2
-<input type="radio">3
-<input type="radio">4
-<input type="radio">5
-
+<button onclick="nextQuestion()">Next</button>
 </div>
 
-
+<!-- Q5 -->
 <div class="question">
+<p><b>5. Rate accessibility</b></p>
 
-<p><b>8. What improvements would encourage you to use public transport?</b></p>
+<input type="radio" name="rate">1
+<input type="radio" name="rate">2
+<input type="radio" name="rate">3
+<input type="radio" name="rate">4
+<input type="radio" name="rate">5
 
-<input type="text" placeholder="Write your suggestion" style="width:100%; padding:8px;">
-
+<button onclick="nextQuestion()">Submit</button>
 </div>
 
 </div>
 
-
-<button onclick="submitSurvey()">Submit Survey</button>
+<div id="end" style="display:none;">
+<h2>Thank you!</h2>
+<p>Your response has been recorded.</p>
+</div>
 
 </div>
 
